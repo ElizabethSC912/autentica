@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-6">
+
+<div class="card shadow-lg p-4">
+    <h1 class="text-center text-primary mb-4">
+        {{ 'Editar Tarea' if tarea else 'Crear Tarea' }}
+    </h1>
+
+    <form action="" method="POST">
+        <div class="mb-3">
+            <label class="form-label">
+                Descripción:
+            </label>
+            <input type="text"
+                   name="descripcion"
+                   class="form-control"
+                   placeholder="Ingrese la descripción"
+                   value="{{ tarea.descripcion if tarea else '' }}"
+                   required>
+        </div>
+
+        <div class="form-check mb-4">
+            <input type="checkbox"
+                   name="completado"
+                   class="form-check-input"
+                   {% if tarea and tarea.completado %}
+                   checked
+                   {% endif %}
+            >
+            <label class="form-check-label">
+                Completado
+            </label>
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn-success">
+                Guardar
+            </button>
+            <a href="/tareas" class="btn btn-secondary">
+                Volver
+            </a>
+        </div>
+    </form>
+</div>
+
+</div>
+</div>
+
+{% endblock %}

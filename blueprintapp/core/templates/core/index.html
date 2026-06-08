@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold text-primary">
+        Proyecto Flask con Blueprints
+    </h1>
+    <p class="lead mt-3">
+        Sistema miembros y tareas
+    </p>
+    <div class="mt-5">
+        <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-success btn-lg me-3">
+            Miembros
+        </a>
+        <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-primary btn-lg">
+            Tareas
+        </a>
+    </div>
+</div>
+
+{% endblock %}
